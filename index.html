@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Memo: Cercli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5; /* Indigo 600 */
+            --secondary: #0ea5e9; /* Sky 500 */
+            --success: #10b981; /* Emerald 500 */
+            --bg-color: #f8fafc;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: #1e293b;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        
+        .glass-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .bento-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+
+        .donut-chart {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0% 70%, #e2e8f0 70% 100%);
+            position: relative;
+        }
+        .donut-chart::after {
+            content: "";
+            position: absolute;
+            inset: 20px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .bar-container {
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #4f46e5, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media print {
+            body { background: white; -webkit-print-color-adjust: exact; }
+            .no-print { display: none; }
+            .bento-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation -->
+    <nav class="glass-header sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">C</div>
+            <div>
+                <h1 class="font-bold text-lg leading-none tracking-tight">CERCLI</h1>
+                <span class="text-xs text-slate-500 font-medium tracking-wider">INVESTMENT OVERVIEW</span>
+            </div>
+        </div>
+        <div class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
+            <a href="#round" class="hover:text-indigo-600 transition-colors">Round</a>
+            <a href="#thesis" class="hover:text-indigo-600 transition-colors">Thesis</a>
+            <a href="#metrics" class="hover:text-indigo-600 transition-colors">Traction</a>
+            <a href="#market" class="hover:text-indigo-600 transition-colors">Market</a>
+            <a href="#risks" class="hover:text-indigo-600 transition-colors">Risks</a>
+        </div>
+        <button onclick="window.print()" class="no-print bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition">
+            Export PDF
+        </button>
+    </nav>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-8">
+
+        <!-- Hero Section -->
+        <header class="text-center py-8">
+            <div class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full text-indigo-700 text-xs font-bold uppercase tracking-wide mb-4">
+                Series A
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-4 tracking-tight">
+                Cercli: The OS for <br>
+                <span class="text-gradient">MENA Workforce</span>
+            </h1>
+        </header>
+
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+            <!-- ROUND FIRST (Span 12) -->
+            <div class="bento-card col-span-1 md:col-span-12 p-8 bg-slate-900 text-white" id="round">
+                <h3 class="text-lg font-bold text-white mb-4">Round & Investor Signals</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div>
+                        <p class="text-[10px] text-slate-400 uppercase">Valuation</p>
+                        <p class="text-2xl font-bold text-white">$45M <span class="text-xs font-normal text-slate-400">Pre-money</span></p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 uppercase">Round Size</p>
+                        <p class="text-2xl font-bold text-white">$12M <span class="text-xs font-normal text-slate-400">(Series A)</span></p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 uppercase">Our Position</p>
+                        <div class="flex flex-col">
+                            <p class="text-2xl font-bold text-white">RZM</p>
+                            <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">invested $450K in the Series A round, representing ~0.8% ownership on a fully diluted basis at a $45M pre-money valuation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-5 p-3 bg-slate-800 rounded-lg border border-slate-700">
+                    <p class="text-[10px] text-slate-400 uppercase mb-2">Expected Returns (Illustrative)</p>
+                    <div class="flex justify-between text-sm">
+                        <div class="text-center">
+                            <span class="block text-slate-500 text-[10px]">Downside</span>~2x
+                        </div>
+                        <div class="text-center border-x border-slate-600 px-4">
+                            <span class="block text-indigo-300 text-[10px]">Base Case</span>~3.5x
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-emerald-300 text-[10px]">Upside</span>~5x+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-700">
+                    <p class="text-[10px] text-slate-400 uppercase mb-2">Investor Stack</p>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="bg-indigo-600/20 text-indigo-300 border border-indigo-600/30 px-2 py-1 rounded text-xs">Picus Capital (Lead)</span>
+                        <span class="bg-slate-800 text-slate-300 px-2 py-1 rounded text-xs">YC (follow-on)</span>
+                        <span class="bg-slate-800 text-slate-300 px-2 py-1 rounded text-xs">Afore Capital (follow-on)</span>
+                        <span class="bg-slate-800 text-slate-300 px-2 py-1 rounded text-xs">COTU Ventures (follow-on)</span>
+                        <span class="bg-slate-800 text-slate-300 px-2 py-1 rounded text-xs">Knollwood Investment Advisory</span>
+                        <span class="bg-slate-800 text-slate-300 px-2 py-1 rounded text-xs">Angels from (OpenFX, Buk, JetHR, Truelayer, AI71)</span>
+                        <span class="bg-slate-800 text-slate-300 px-2 py-1 rounded text-xs">RZM (Series A)</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">
+                        Picus brings a deep HR-tech playbook (Personio, Multiplier, Deel, Maki, JetHR). YC, Afore, and COTU are all doubling down after backing the prior round – YC re-upping beyond the accelerator is a strong signal of conviction, not just a logo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TL;DR / Thesis Card (Span 8) -->
+            <div class="bento-card col-span-1 md:col-span-8 p-8" id="thesis">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Why We Invested
+                    </h3>
+                    <p class="text-sm font-semibold text-indigo-700 mb-4 italic">
+                        "Cercli is on track to become the default HR + payroll OS for mid-market companies in the GCC."
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs mt-0.5 shrink-0">✓</div>
+                            <span class="text-sm text-slate-600"><strong>Big, clean opportunity:</strong> ~$5B SAM with no dominant system of record.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs mt-0.5 shrink-0">✓</div>
+                            <span class="text-sm text-slate-600"><strong>Founder-market fit:</strong> Ex-Careem/Kitopi operators who scaled complex workforces.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs mt-0.5 shrink-0">✓</div>
+                            <span class="text-sm text-slate-600"><strong>Economics:</strong> 72% gross margin, efficient burn, sticky revenue profile.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs mt-0.5 shrink-0">✓</div>
+                            <span class="text-sm text-slate-600"><strong>Growth that matters:</strong> Fast ARR ramp, very high NRR, churn &lt;1%.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs mt-0.5 shrink-0">✓</div>
+                            <span class="text-sm text-slate-600"><strong>Execution velocity:</strong> Ship fast, sell fast, reduce implementation from months to ~48 hours.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs mt-0.5 shrink-0">✓</div>
+                            <span class="text-sm text-slate-600"><strong>Logical wedge:</strong> Payroll first → HRIS → Workforce → Financial products.</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-4">
+                        YC CEO himself frames Cercli as “Rippling for Middle East & North Africa” – a single modern platform for MENA businesses to hire, manage, and pay their global workforce.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Key Metrics (Span 4) -->
+            <div class="bento-card col-span-1 md:col-span-4 p-6 bg-slate-900 text-white" id="metrics">
+                <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-6">Traction Signals</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="text-3xl font-bold text-white">~$1M</span>
+                            <span class="text-green-400 text-xs font-bold bg-green-900/30 px-2 py-1 rounded">+20% MoM</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Annual Recurring Revenue</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-800 p-3 rounded-lg">
+                            <div class="text-2xl font-bold text-indigo-400">~3.6x</div>
+                            <div class="text-[10px] text-slate-400 uppercase">MOIC</div>
+                        </div>
+                        <div class="bg-slate-800 p-3 rounded-lg">
+                            <div class="text-2xl font-bold text-emerald-400">&lt;1%</div>
+                            <div class="text-[10px] text-slate-400 uppercase">Churn Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Gross Margin</span>
+                            <span class="font-bold text-emerald-400">~72%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-1.5">
+                            <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 72%"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400 mt-2">
+                            <span>Customers</span>
+                            <span class="font-bold text-white">60+</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Payroll Volume</span>
+                            <span class="font-bold text-white">$70M+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market & Opportunity (Span 6) -->
+            <div class="bento-card col-span-1 md:col-span-6 p-8" id="market">
+                <h3 class="text-lg font-bold text-slate-900 mb-6">Market & Upside</h3>
+                <div class="flex items-start gap-8">
+                    <div class="flex flex-col items-center">
+                        <div class="donut-chart mb-2 flex items-center justify-center">
+                            <span class="z-10 text-sm font-bold text-slate-700">70%</span>
+                        </div>
+                        <p class="text-[10px] text-center text-slate-500 font-medium uppercase tracking-wide">KSA & UAE<br>Share</p>
+                    </div>
+                    
+                    <div class="flex-1 space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-indigo-50 p-3 rounded-xl border border-indigo-100">
+                                <div class="text-xl font-bold text-indigo-700">$5.05B</div>
+                                <div class="text-[10px] text-indigo-900/60 font-semibold uppercase">SAM</div>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div class="text-xl font-bold text-slate-700">$16–17</div>
+                                <div class="text-[10px] text-slate-500 font-semibold uppercase">Realized PEPM</div>
+                            </div>
+                        </div>
+                        <div class="border-t border-slate-100 pt-3">
+                            <p class="text-xs font-bold text-slate-900 mb-2">Upside Unlockers:</p>
+                            <ul class="text-xs text-slate-600 space-y-1">
+                                <li class="flex gap-2"><span>🚀</span> KSA rails fully live → strongest moat in core market.</li>
+                                <li class="flex gap-2"><span>💳</span> FX + payments layer → higher-margin financial revenue.</li>
+                                <li class="flex gap-2"><span>🏗️</span> Deeper BPO embedding → Cercli as invisible infra.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wedge Strategy (Span 6) -->
+            <div class="bento-card col-span-1 md:col-span-6 p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-bl-full -mr-8 -mt-8 z-0"></div>
+                <h3 class="text-lg font-bold text-slate-900 mb-6 relative z-10">Wedge Strategy</h3>
+                
+                <div class="flex flex-col md:flex-row items-center justify-between gap-2 relative z-10">
+                    <div class="flex-1 text-center group">
+                        <div class="w-12 h-12 mx-auto bg-slate-900 text-white rounded-xl flex items-center justify-center mb-2 shadow-lg">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-bold text-slate-700">Payroll</p>
+                        <p class="text-[10px] text-slate-400">System of Record</p>
+                    </div>
+
+                    <div class="hidden md:block w-8 h-[2px] bg-slate-200"></div>
+
+                    <div class="flex-1 text-center group">
+                        <div class="w-12 h-12 mx-auto bg-white border-2 border-slate-200 text-slate-600 rounded-xl flex items-center justify-center mb-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-bold text-slate-700">Expansion</p>
+                        <p class="text-[10px] text-slate-400">HRIS, ATS, Workforce</p>
+                    </div>
+
+                    <div class="hidden md:block w-8 h-[2px] bg-slate-200"></div>
+
+                    <div class="flex-1 text-center group">
+                        <div class="w-12 h-12 mx-auto bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-xl flex items-center justify-center mb-2 shadow-lg">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-bold text-slate-700">Financials</p>
+                        <p class="text-[10px] text-slate-400">FX & Embedded</p>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <span class="text-[10px] bg-slate-100 px-2 py-1 rounded text-slate-500">Also enabling BPO partnerships as a backend infra layer.</span>
+                </div>
+            </div>
+
+            <!-- Problem / Solution (Span 8) -->
+            <div class="bento-card col-span-1 md:col-span-8 p-8">
+                <div class="grid md:grid-cols-2 gap-8 h-full">
+                    <div class="border-r border-slate-100 pr-4">
+                        <h4 class="text-red-500 font-bold text-sm uppercase mb-3 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span> The Problem
+                        </h4>
+                        <p class="text-sm text-slate-600 mb-3 font-medium">HR and payroll infrastructure in MENA is still built for another era.</p>
+                        <ul class="text-xs text-slate-600 space-y-2 mb-4">
+                            <li>❌ <strong>Fragmented:</strong> Spreadsheets, email, WhatsApp, no audit trail.</li>
+                            <li>❌ <strong>Manual BPOs:</strong> Black-box processes, slow, hard to scale.</li>
+                            <li>❌ <strong>Legacy ERPs:</strong> Expensive, long rollouts, weak GCC localization.</li>
+                        </ul>
+                        <div class="bg-red-50 p-2 rounded border border-red-100 text-[10px] text-slate-600">
+                            <strong>Regional complexity:</strong> WPS, DEWS, GOSI, MOHRE, Mudad, Ramadan hours, different weekends, bank KYC/AML.
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-emerald-600 font-bold text-sm uppercase mb-3 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span> The Solution
+                        </h4>
+                        <p class="text-sm text-slate-600 mb-3 font-medium">Single, AI-native HR & payroll OS built for MENA:</p>
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <div class="p-1.5 bg-emerald-50/50 rounded border border-emerald-100 text-[10px] text-slate-600">HRIS & people management</div>
+                            <div class="p-1.5 bg-emerald-50/50 rounded border border-emerald-100 text-[10px] text-slate-600">Local payroll (UAE, KSA, wider MENA)</div>
+                            <div class="p-1.5 bg-emerald-50/50 rounded border border-emerald-100 text-[10px] text-slate-600">Employer of record</div>
+                            <div class="p-1.5 bg-emerald-50/50 rounded border border-emerald-100 text-[10px] text-slate-600">Remote contractors</div>
+                            <div class="p-1.5 bg-emerald-50/50 rounded border border-emerald-100 text-[10px] text-slate-600">Expenses & reimbursements</div>
+                            <div class="p-1.5 bg-emerald-50/50 rounded border border-emerald-100 text-[10px] text-slate-600">Assets & documents</div>
+                        </div>
+                        <div class="p-3 bg-indigo-600 text-white rounded-lg text-xs text-center font-bold shadow-md">
+                            Migration benchmarked at ~48 hours vs months for legacy ERPs.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team (Span 4) -->
+            <div class="bento-card col-span-1 md:col-span-4 p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">The Team</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-lg">👨‍💼</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Akeed Azmi <span class="text-xs text-slate-400 font-normal">CEO</span></p>
+                            <p class="text-[10px] text-indigo-600 leading-tight">Ex-Careem Head of Ops,<br>Kitopi Dir. Global Growth</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-lg">👨‍💻</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">David Reche <span class="text-xs text-slate-400 font-normal">CTO</span></p>
+                            <p class="text-[10px] text-indigo-600 leading-tight">Led 150+ engineers;<br>Ex-Careem, KingMakers</p>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100">
+                        <p class="text-[10px] text-slate-500 mb-2">Engineering bench from:</p>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-1.5 py-0.5 bg-slate-100 rounded text-[10px] text-slate-600">Stripe</span>
+                            <span class="px-1.5 py-0.5 bg-slate-100 rounded text-[10px] text-slate-600">Google</span>
+                            <span class="px-1.5 py-0.5 bg-slate-100 rounded text-[10px] text-slate-600">Amazon</span>
+                            <span class="px-1.5 py-0.5 bg-slate-100 rounded text-[10px] text-slate-600">Snap</span>
+                            <span class="px-1.5 py-0.5 bg-slate-100 rounded text-[10px] text-slate-600">Cloudflare</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Competition Table (Span 12) -->
+            <div class="bento-card col-span-1 md:col-span-12 p-8" id="competition">
+                <h3 class="text-lg font-bold text-slate-900 mb-6">Competitive Landscape</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                                <th class="p-4 rounded-l-lg">Category</th>
+                                <th class="p-4">Players</th>
+                                <th class="p-4">Weakness</th>
+                                <th class="p-4 rounded-r-lg text-right">Cercli Advantage</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-4 font-bold text-slate-800">Local</td>
+                                <td class="p-4 text-slate-600">Bayzat, Jisr, PalmHR</td>
+                                <td class="p-4 text-slate-500 text-xs">Weak on multi-entity support & financial rails.</td>
+                                <td class="p-4 text-right text-indigo-600 font-semibold">Broad scope + rails</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-slate-800">Global</td>
+                                <td class="p-4 text-slate-600">Rippling, BambooHR, HiBob</td>
+                                <td class="p-4 text-slate-500 text-xs">Don’t localize deeply for WPS, GOSI, DEWS, MOHRE.</td>
+                                <td class="p-4 text-right text-indigo-600 font-semibold">Deep MENA localization</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-slate-800">Aggregators</td>
+                                <td class="p-4 text-slate-600">Deel, RemotePass</td>
+                                <td class="p-4 text-slate-500 text-xs">Outsourcing-heavy, expensive, not true system of record.</td>
+                                <td class="p-4 text-right text-indigo-600 font-semibold">System of record + infra</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Risks (Span 12, Indigo Style) -->
+            <div class="bento-card col-span-1 md:col-span-12 p-8 bg-indigo-50 border-indigo-100" id="risks">
+                <h3 class="text-lg font-bold text-slate-900 mb-6">Risks & Mitigations</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex gap-3">
+                        <span class="text-orange-500 font-bold shrink-0">!</span>
+                        <p class="text-xs text-slate-600"><strong class="text-slate-900">KSA payroll localization:</strong> still ramping; must land cleanly as KSA is the largest market.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-orange-500 font-bold shrink-0">!</span>
+                        <p class="text-xs text-slate-600"><strong class="text-slate-900">Regulatory change:</strong> GCC labor, tax, and compliance rules move frequently.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-orange-500 font-bold shrink-0">!</span>
+                        <p class="text-xs text-slate-600"><strong class="text-slate-900">Onboarding bandwidth:</strong> implementation/support must scale ahead of sales.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-orange-500 font-bold shrink-0">!</span>
+                        <p class="text-xs text-slate-600"><strong class="text-slate-900">Channel conflict:</strong> BPO partners could become partial competitors over time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary (Span 12) -->
+            <div class="bento-card col-span-1 md:col-span-12 p-8 bg-indigo-50 border-indigo-100">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>Summary:</strong> Cercli is the first AI-native HR and payroll infrastructure platform built specifically for MENA. For RZM, this is exposure to a high-growth infrastructure play in a large, underpenetrated category – with repeat Tier-1 capital in the round, a strong operator team, and a credible path to 2–5x+ outcomes if execution continues on the current trajectory.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="text-center py-12 text-slate-400 text-sm">
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> RZM Investment Overview. Confidential.</p>
+        </footer>
+
+    </main>
+</body>
+</html>
